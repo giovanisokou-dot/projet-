@@ -1,0 +1,113 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    overflow:hidden;
+    background:black;
+    height:100vh;
+    font-family:Arial, sans-serif;
+}
+
+/* CANVAS */
+
+canvas{
+    position:absolute;
+    top:0;
+    left:0;
+}
+
+/* TITRE */
+
+.title{
+
+    position:absolute;
+    top:30px;
+    width:100%;
+    text-align:center;
+
+    font-size:70px;
+    font-weight:900;
+
+    color:white;
+
+    z-index:10;
+
+    letter-spacing:2px;
+
+    text-shadow:
+    0 0 15px white,
+    0 0 30px #ffd700,
+    0 0 60px #ff8800;
+}
+
+.title span{
+
+    color:#d4ff5f;
+
+    text-shadow:
+    0 0 15px #d4ff5f,
+    0 0 40px #d4ff5f,
+    0 0 80px #d4ff5f;
+}
+
+/* MESSAGE */
+
+.message{
+
+    position:absolute;
+    bottom:70px;
+
+    width:100%;
+
+    text-align:center;
+
+    color:white;
+
+    font-size:24px;
+
+    z-index:10;
+
+    text-shadow:
+    0 0 10px #ff0080,
+    0 0 20px #ff6600,
+    0 0 40px white;
+}
+
+/* TEXTE BOUCLE */
+
+.loop{
+
+    position:absolute;
+
+    bottom:20px;
+
+    width:100%;
+
+    text-align:center;
+
+    color:white;
+
+    font-size:32px;
+
+    z-index:10;
+
+    animation:pulse 2s infinite alternate;
+}
+
+/* ANIMATION */
+
+@keyframes pulse{
+
+    from{
+        opacity:0.4;
+        transform:scale(1);
+    }
+
+    to{
+        opacity:1;
+        transform:scale(1.08);
+    }
+}

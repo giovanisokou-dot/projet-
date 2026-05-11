@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Ultra Galaxy</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    overflow:hidden;
+    background:black;
+    height:100vh;
+    font-family:Arial, sans-serif;
+}
+
+/* CANVAS */
+
+canvas{
+    position:absolute;
+    top:0;
+    left:0;
+}
+
+/* TITRE */
+
+.title{
+
+    position:absolute;
+    top:30px;
+    width:100%;
+    text-align:center;
+
+    font-size:70px;
+    font-weight:900;
+
+    color:white;
+
+    z-index:10;
+
+    letter-spacing:2px;
+
+    text-shadow:
+    0 0 15px white,
+    0 0 30px #ffd700,
+    0 0 60px #ff8800;
+}
+
+.title span{
+
+    color:#d4ff5f;
+
+    text-shadow:
+    0 0 15px #d4ff5f,
+    0 0 40px #d4ff5f,
+    0 0 80px #d4ff5f;
+}
+
+/* MESSAGE */
+
+.message{
+
+    position:absolute;
+    bottom:70px;
+
+    width:100%;
+
+    text-align:center;
+
+    color:white;
+
+    font-size:24px;
+
+    z-index:10;
+
+    text-shadow:
+    0 0 10px #ff0080,
+    0 0 20px #ff6600,
+    0 0 40px white;
+}
+
+/* TEXTE BOUCLE */
+
+.loop{
+
+    position:absolute;
+
+    bottom:20px;
+
+    width:100%;
+
+    text-align:center;
+
+    color:white;
+
+    font-size:32px;
+
+    z-index:10;
+
+    animation:pulse 2s infinite alternate;
+}
+
+/* ANIMATION */
+
+@keyframes pulse{
+
+    from{
+        opacity:0.4;
+        transform:scale(1);
+    }
+
+    to{
+        opacity:1;
+        transform:scale(1.08);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="title">
+    Interactive <span>Galaxy</span>
+</div>
+
+<canvas id="galaxy"></canvas>
+
+<div class="message">
+La vie est magnifique but avant la paix il faut faire la guerre
+</div>
+
+<div class="loop">
+💀❤️💀❤️💀❤️💀❤️💀❤️💀❤️💀❤️
+</div>
+
+<script>
+
+const canvas =
+document.getElementById("galaxy");
+
+const ctx =
+canvas.getContext("2d");
+
+canvas.width =
+window.innerWidth;
+
+canvas.height =
+window.innerHeight;
+
+/* SOURIS */
+
+let mouse = {
+
+    x:canvas.width / 2,
+    y:canvas.height / 2
+}
+
+window.addEventListener(
+"mousemove",
+(e)=>{
+
+    mouse.x = e.x
+    mouse.y = e.y
+})
+
+/* ÉTOILES */
+
+let stars = []
+
+class Star{
+
+    constructor(angle, radius){
+
+        this.angle = angle
+        this.radius = radius
+
+        this.size =
+        Math.random() * 2
+
+        this.speed =
+        Math.random() * 0.002 + 0.0005
+
+        this.depth =
+        Math.random() * 200
+
+        this.color = this.getColor()
+    }
+
+    getColor(){
+
+        const colors = [
+
+        "#ffffff",
+        "#ffe0b3",
+        "#ffb366",
+        "#ff6666",
+        "#ffd700",
+        "#ff99cc"
+
+        ]
+
+        return colors[
+        Math.floor(
+        Math.random() *
+        colors.length
+        )
+        ]
+    }
+
+    update(){
+
+        this.angle += this.speed
+    }
+
+    draw(){
+
+        const spiral =
+        this.radius * 0.15
+
+        const x =
+        canvas.width / 2 +
+
+        Math.cos(
+        this.angle + spiral
+        ) * this.radius +
+
+        (mouse.x -
+        canvas.width/2) * 0.015
+
+        const y =
+        canvas.height / 2 +
+
+        Math.sin(
+        this.angle + spiral
+        ) * this.radius * 0.6 +
+
+        (mouse.y -
+        canvas.height/2) * 0.015
+
+        const glow =
+        ctx.createRadialGradient(
+        x,
+        y,
+        0,
+        x,
+        y,
+        this.size * 10
+        )
+
+        glow.addColorStop(
+        0,
+        "#ffffff"
+        )
+
+        glow.addColorStop(
+        0.3,
+        this.color
+        )
+
+        glow.addColorStop(
+        1,
+        "transparent"
+        )
+
+        ctx.beginPath()
+
+        ctx.fillStyle = glow
+
+        ctx.arc(
+        x,
+        y,
+        this.size,
+        0,
+        Math.PI * 2
+        )
+
+        ctx.fill()
+    }
+}
+
+/* GÉNÉRATION GALAXIE */
+
+function generateGalaxy(){
+
+    stars = []
+
+    for(let i = 0; i < 12000; i++){
+
+        const angle =
+        Math.random() *
+        Math.PI * 2
+
+        const radius =
+        Math.random() * 500
+
+        stars.push(
+        new Star(
+        angle,
+        radius
+        )
+        )
+    }
+}
+
+generateGalaxy()
+
+/* BIGBANG CENTRAL */
+
+function drawCore(){
+
+    const gradient =
+    ctx.createRadialGradient(
+
+    canvas.width/2,
+    canvas.height/2,
+    0,
+
+    canvas.width/2,
+    canvas.height/2,
+    250
+    )
+
+    gradient.addColorStop(
+    0,
+    "rgba(255,255,255,1)"
+    )
+
+    gradient.addColorStop(
+    0.1,
+    "rgba(255,220,180,1)"
+    )
+
+    gradient.addColorStop(
+    0.3,
+    "rgba(255,180,100,0.5)"
+    )
+
+    gradient.addColorStop(
+    1,
+    "transparent"
+    )
+
+    ctx.beginPath()
+
+    ctx.fillStyle = gradient
+
+    ctx.arc(
+    canvas.width/2,
+    canvas.height/2,
+    250,
+    0,
+    Math.PI * 2
+    )
+
+    ctx.fill()
+}
+
+/* ANIMATION */
+
+function animate(){
+
+    ctx.fillStyle =
+    "rgba(0,0,0,0.08)"
+
+    ctx.fillRect(
+    0,
+    0,
+    canvas.width,
+    canvas.height
+    )
+
+    drawCore()
+
+    stars.forEach(star=>{
+
+        star.update()
+        star.draw()
+
+    })
+
+    requestAnimationFrame(
+    animate
+    )
+}
+
+animate()
+
+/* RESPONSIVE */
+
+window.addEventListener(
+"resize",
+()=>{
+
+    canvas.width =
+    window.innerWidth
+
+    canvas.height =
+    window.innerHeight
+
+    generateGalaxy()
+})
+
+</script>
+
+</body>
+</html>
